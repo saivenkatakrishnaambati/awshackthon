@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lumina | Infinite Semantic Library</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+        body { font-family: 'Plus Jakarta Sans', sans-serif; }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .glass-card { background: rgba(255, 255, 255, 0.7); backdrop-filter: blur(10px); }
+        .match-gradient { background: linear-gradient(135deg, #6366f1 0%, #a855f7 100%); }
+    </style>
+</head>
+<body class="bg-[#F8FAFC]">
+    <div id="root"></div>
+
+    <script type="text/babel">
+        const { useState, useEffect } = React;
+
+        const Icon = ({ name, size = 18, className = "" }) => {
+            useEffect(() => { lucide.createIcons(); });
+            return <i data-lucide={name} className={className} style={{ width: size, height: size }}></i>;
+        };
+
+        const App = () => {
+            const [user, setUser] = useState(null);
+            const [showModal, setShowModal] = useState(true);
+            const [formData, setFormData] = useState({ name: '', username: '', email: '' });
+
+            useEffect(() => {
+                const savedUser = localStorage.getItem('lumina_user');
+                if (savedUser) { setUser(JSON.parse(savedUser)); setShowModal(false); }
+            }, []);
+
+            const TOPICS = [
+                { id: 't1', label: 'Synthetic Biology', icon: 'dna', color: 'text-emerald-600', bg: 'bg-emerald-50' },
+                { id: 't2', label: 'Orbital Logistics', icon: 'orbit', color: 'text-blue-600', bg: 'bg-blue-50' },
+                { id: 't3', label: 'Cognitive AI', icon: 'brain-circuit', color: 'text-purple-600', bg: 'bg-purple-50' },
+                { id: 't4', label: 'Oceanic Energy', icon: 'waves', color: 'text-cyan-600', bg: 'bg-cyan-50' },
+                { id: 't5', label: 'Robotic Surgery', icon: 'activity', color: 'text-rose-600', bg: 'bg-rose-50' }
+            ];
+
+            const CLIPS = [
+                { id: 1, title: "Exoplanet Atmosphere Scan", thumb: "https://images.unsplash.com/photo-1614728894747-a83421e2b9c9", rel: 99, type: "Scientific Data", loc: "Mauna Kea" },
+                { id: 2, title: "Graphene Battery Cell", thumb: "https://images.unsplash.com/photo-1558444448-601bf12932fd", rel: 97, type: "R&D", loc: "Tesla Lab" },
+                { id: 3, title: "Autonomous Harvester", thumb: "https://images.unsplash.com/photo-1624353366964-32863920723a", rel: 94, type: "Agri-Tech", loc: "Iowa, USA" },
+                { id: 4, title: "Quantum Teleportation", thumb: "https://images.unsplash.com/photo-1501862700950-18382cd41497", rel: 92, type: "Physics", loc: "CERN" },
+                { id: 5, title: "Vertical Algae Farm", thumb: "https://images.unsplash.com/photo-1518531933037-91b2f5f229cc", rel: 90, type: "Bio-Fuel", loc: "Iceland" },
+                { id: 6, title: "Smart City Traffic Flow", thumb: "https://images.unsplash.com/photo-1449824913935-59a10b8d2000", rel: 88, type: "Urban AI", loc: "Singapore" },
+                { id: 7, title: "Holographic Interface", thumb: "https://images.unsplash.com/photo-1535223289827-42f1e9919769", rel: 86, type: "UI/UX", loc: "Tokyo Tech" },
+                { id: 8, title: "Nuclear Fusion Core", thumb: "https://images.unsplash.com/photo-1506443332154-b9a5ed543c7a", rel: 84, type: "Energy", loc: "ITER, France" },
+                { id: 9, title: "Micro-Surgical Bot", thumb: "https://images.unsplash.com/photo-1576086213369-97a306d36557", rel: 81, type: "Med-Tech", loc: "Mayo Clinic" },
+                { id: 10, title: "Desert Solar Array", thumb: "https://images.unsplash.com/photo-1509391366360-fe5bb58583bb", rel: 78, type: "Solar", loc: "Sahara" },
+                { id: 11, title: "Deep Sea Internet Cable", thumb: "https://images.unsplash.com/photo-1551733938-22213d58d21d", rel: 75, type: "Infra", loc: "Atlantic Ocean" },
+                { id: 12, title: "Asteroid Mining Drill", thumb: "https://images.unsplash.com/photo-1446776811953-b23d57bd21aa", rel: 72, type: "Space-Tech", loc: "Low Earth Orbit" }
+            ];
+
+            return (
+                <div className="flex h-screen overflow-hidden">
+                    {/* Onboarding Logic... (Simplified for brevity) */}
+                    {showModal && (
+                        <div className="fixed inset-0 z-[100] flex items-center justify-center bg-slate-900/60 backdrop-blur-xl">
+                            <div className="bg-white p-12 rounded-[48px] shadow-2xl max-w-md w-full border border-slate-100">
+                                <h2 className="text-4xl font-black text-slate-900 mb-6 tracking-tighter">Access Lumina</h2>
+                                <input className="w-full p-4 mb-4 border border-slate-200 rounded-2xl" placeholder="Your Name" onChange={e => setFormData({...formData, name: e.target.value})} />
+                                <input className="w-full p-4 mb-8 border border-slate-200 rounded-2xl" placeholder="Work Email" onChange={e => setFormData({...formData, email: e.target.value})} />
+                                <button className="w-full py-5 match-gradient text-white rounded-3xl font-black uppercase tracking-widest shadow-xl shadow-indigo-200" onClick={() => { localStorage.setItem('lumina_user', JSON.stringify(formData)); setUser(formData); setShowModal(false); }}>Initialize Vector Engine</button>
+                            </div>
+                        </div>
+                    )}
+
+                    {/* Sidebar */}
+                    <aside className="w-64 bg-white border-r border-slate-200 flex flex-col p-6 shrink-0">
+                        <div className="flex items-center gap-3 mb-12">
+                            <div className="w-12 h-12 match-gradient rounded-2xl flex items-center justify-center text-white"><Icon name="sparkles" size={28} /></div>
+                            <span className="font-black text-2xl tracking-tighter text-slate-800">Lumina</span>
+                        </div>
+                        <nav className="space-y-2 flex-1">
+                            <NavItem icon="layers" label="All Assets" active />
+                            <NavItem icon="brain" label="Semantic Hub" />
+                            <NavItem icon="zap" label="Live Vectoring" />
+                            <NavItem icon="clock" label="Recent History" />
+                        </nav>
+                        <div className="pt-6 border-t border-slate-100">
+                            <div className="flex items-center gap-3">
+                                <div className="w-10 h-10 rounded-full bg-slate-200"></div>
+                                <div>
+                                    <p className="text-xs font-black text-slate-900 uppercase">{user?.name || "User"}</p>
+                                    <p className="text-[10px] font-bold text-emerald-500">Pro Operator</p>
+                                </div>
+                            </div>
+                        </div>
+                    </aside>
+
+                    {/* Main Workspace */}
+                    <main className="flex-1 overflow-y-auto p-10 bg-[#FBFDFF] no-scrollbar">
+                        <header className="flex justify-between items-center mb-12">
+                            <div>
+                                <h1 className="text-4xl font-black text-slate-900 tracking-tight">Intelligence Dashboard</h1>
+                                <p className="text-slate-500 font-medium">Hello, {user?.name?.split(' ')[0] || 'User'}. System is 100% indexed.</p>
+                            </div>
+                            <div className="flex gap-4">
+                                <button className="p-4 bg-white border border-slate-200 rounded-2xl shadow-sm"><Icon name="bell" /></button>
+                                <button className="px-6 py-4 bg-slate-900 text-white rounded-2xl font-bold flex items-center gap-3">
+                                    <Icon name="upload-cloud" size={18} /> Upload Data
+                                </button>
+                            </div>
+                        </header>
+
+                        {/* Semantic Clusters */}
+                        <section className="mb-16">
+                            <h3 className="text-xs font-black text-slate-400 uppercase tracking-[0.2em] mb-6">Semantic Clusters</h3>
+                            <div className="flex gap-6 overflow-x-auto no-scrollbar pb-4">
+                                {TOPICS.map(t => (
+                                    <div key={t.id} className="min-w-[220px] bg-white p-6 rounded-[32px] border border-slate-200 hover:border-indigo-400 transition-all cursor-pointer group shadow-sm hover:shadow-xl">
+                                        <div className={`w-12 h-12 rounded-2xl ${t.bg} ${t.color} flex items-center justify-center mb-4 group-hover:scale-110 transition-transform`}>
+                                            <Icon name={t.icon} size={24} />
+                                        </div>
+                                        <h4 className="font-bold text-slate-800">{t.label}</h4>
+                                        <p className="text-[10px] font-black text-slate-400 mt-1 uppercase tracking-tighter italic">98% Data Integrity</p>
+                                    </div>
+                                ))}
+                            </div>
+                        </section>
+
+                        {/* Infinite Grid */}
+                        <section>
+                            <div className="flex items-end justify-between mb-8">
+                                <div>
+                                    <h3 className="text-2xl font-black text-slate-900 tracking-tight">Semantic Matches</h3>
+                                    <p className="text-slate-400 text-sm font-medium">Ranking by vector-space proximity</p>
+                                </div>
+                                <div className="flex bg-slate-100 p-1.5 rounded-2xl border border-slate-200">
+                                    <button className="px-5 py-2 bg-white rounded-xl text-xs font-black shadow-sm">Grid View</button>
+                                    <button className="px-5 py-2 rounded-xl text-xs font-black text-slate-400">Map View</button>
+                                </div>
+                            </div>
+
+                            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
+                                {CLIPS.map(clip => (
+                                    <div key={clip.id} className="group relative">
+                                        <div className="aspect-[16/11] rounded-[40px] overflow-hidden bg-slate-200 relative shadow-sm group-hover:shadow-2xl group-hover:-translate-y-2 transition-all duration-500">
+                                            <img src={`${clip.thumb}?auto=format&fit=crop&q=80&w=800`} className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-1000" />
+                                            <div className="absolute top-5 right-5 bg-white/90 backdrop-blur px-3 py-1 rounded-xl text-[10px] font-black text-indigo-600 shadow-sm border border-white">
+                                                {clip.rel}% MATCH
+                                            </div>
+                                            <div className="absolute inset-x-0 bottom-0 p-6 bg-gradient-to-t from-slate-900/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-all duration-300">
+                                                <div className="flex gap-2">
+                                                    <button className="flex-1 py-3 bg-white text-slate-900 rounded-xl font-black text-[10px] uppercase">Analyze</button>
+                                                    <button className="p-3 bg-white/20 backdrop-blur text-white rounded-xl"><Icon name="bookmark" /></button>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div className="mt-5 px-2">
+                                            <div className="flex items-center gap-2 mb-1">
+                                                <span className="text-[10px] font-black text-indigo-500 uppercase tracking-widest">{clip.type}</span>
+                                                <span className="w-1 h-1 rounded-full bg-slate-300"></span>
+                                                <span className="text-[10px] font-bold text-slate-400 uppercase tracking-tighter">{clip.loc}</span>
+                                            </div>
+                                            <h4 className="font-extrabold text-slate-900 text-lg leading-tight group-hover:text-indigo-600 transition-colors">{clip.title}</h4>
+                                        </div>
+                                    </div>
+                                ))}
+                            </div>
+                        </section>
+                    </main>
+                </div>
+            );
+        };
+
+        const NavItem = ({ icon, label, active = false }) => (
+            <div className={`flex items-center gap-3 px-4 py-3 rounded-2xl cursor-pointer transition-all ${active ? 'bg-indigo-50 text-indigo-700 font-bold' : 'text-slate-400 hover:bg-slate-50'}`}>
+                <Icon name={icon} />
+                <span className="text-sm font-bold">{label}</span>
+            </div>
+        );
+
+        const root = ReactDOM.createRoot(document.getElementById('root'));
+        root.render(<App />);
+    </script>
+</body>
+</html>
